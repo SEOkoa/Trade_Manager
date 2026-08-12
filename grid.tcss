@@ -1,61 +1,19 @@
-/* 1. 탭 레이아웃 전체 화면 강제 밀착 */
-TabbedContent {
-    height: 100%;
-    width: 100%;
+/*grid.tcss*/
+
+
+/* 그리드 내부에 들어갈 개별 카드 스타일 */
+.dashboard-info {
+    border: round $accent;    /* [핵심] 곡선형(둥근) 테두리를 적용합니다 */
+    background: $surface;     /* 카드 내부 배경색 */
+    padding: 1 2;             /* 내부 여백 */
+    align: center middle;     /* 내부 텍스트를 중앙에 정렬 */
 }
 
-TabPane {
-    height: 100%;
-    padding: 1 2;
-}
-
-/* 2. 대시보드 탭 내부의 좌우 분할 구조 */
-#dashboard-layout {
-    height: 100%;
-    width: 100%;
-}
-
-/* 왼쪽 2x2 그리드 영역 (가로 비율 60% 차지) */
-#stat-grid {
-    grid-size: 2 2;
-    grid-gutter: 1 2;
-    width: 60%;
-    height: 100%;
-}
-
-/* 오른쪽 스크롤 로그 영역 (가로 비율 40% 차지) */
-#recent-logs {
-    width: 40%;
-    height: 100%;
-    margin-left: 2;
-}
-
-/* 3. 공통 카드 스타일링 (테두리 및 패딩) */
-.card {
-    background: $boost;
-    border: solid $accent;
+.dashboard-grid {
+    layout: grid;
+    grid-size: 3 2;
+    grid-gutter: 1;
     padding: 1;
-    height: 100%;
+    height: 1fr;
+
 }
-
-.center-text {
-    content-align: center middle;
-    height: 100%;
-}
-
-/* 4. 세부내역 탭 검색바 정렬 */
-
-
-#search-input {
-    width: 40;
-}
-
-/* 5. 로그 아이템 텍스트 색상 커스텀 */
-.log-item {
-    margin-bottom: 1;
-    padding: 0 1;
-}
-.buy { color: $success; }
-.sell { color: $error; }
-.warning { color: $warning; background: $error 15%; }
-.info { color: $text-muted; }
