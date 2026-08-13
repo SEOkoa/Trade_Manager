@@ -4,10 +4,17 @@ from textual.widgets import Button, Footer, Header, Input, Label, Static, Tabbed
 
 class Dashboard(Static):
     def compose(self) -> ComposeResult:
-        with Container(id="information", classes="dashboard-grid"):
-            with VerticalScroll(classes="dashboard-info"):
-                yield Label("대시보드 탭이 선택되었습니다.",classes="dashboard-label")
-                yield Label("여기에 대시보드 내용을 추가할 수 있습니다.", classes="dashboard-label")
+        with Grid():
+            with Container(id="info_container") as c1:
+                c1.border_title = "info"
+                yield Label("현재 모드")
+                yield Label("계좌번호")
+                yield Label("토큰 연결 등 기타정보")                
+
+            with Container(id="kospi_container") as c2:
+                c2.border_title = "KOSPI chart"
+                yield Label("코스피 지수 그래프로 그릴 예정")
+                yield Label("변동폭을 반영할?까?말?까?")
 
 
 class Trade_manager_tui(App):
@@ -19,6 +26,7 @@ class Trade_manager_tui(App):
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
         yield Header()
+        yield Footer()
 
         with TabbedContent(initial="dashboard_tab"):
             
@@ -45,7 +53,7 @@ class Trade_manager_tui(App):
             "textual-dark" if self.theme == "textual-light" else "textual-light"
         )
         
-        yield Footer()
+
 
 if __name__ == "__main__":
     app = Trade_manager_tui()
